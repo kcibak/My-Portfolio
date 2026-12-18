@@ -5,7 +5,6 @@ const routes = [
 	'/about',
 	'/projects',
 	'/skills',
-	'/blog',
 	'/contact'
 ];
 

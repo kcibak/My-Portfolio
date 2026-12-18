@@ -48,7 +48,7 @@ Run inside [Kira-Cibak](Kira-Cibak):
 - Skills: [Kira-Cibak/src/pages/skills.astro](Kira-Cibak/src/pages/skills.astro)
 - Projects: [Kira-Cibak/src/pages/projects/index.astro](Kira-Cibak/src/pages/projects/index.astro)
 - Contact: [Kira-Cibak/src/pages/contact.astro](Kira-Cibak/src/pages/contact.astro)
-- Blog scaffold: [Kira-Cibak/src/pages/blog/index.astro](Kira-Cibak/src/pages/blog/index.astro), [Kira-Cibak/src/pages/blog/[slug].astro](Kira-Cibak/src/pages/blog/[slug].astro)
+- Blog scaffold: [Kira-Cibak/src/pages/blog/index.astro](Kira-Cibak/src/pages/blog/index.astro), [Kira-Cibak/src/pages/blog/[slug].astro](Kira-Cibak/src/pages/blog/[slug].astro); the empty blog is excluded from the sitemap and marked `noindex` until real posts are published.
 
 ### Layout + UI System
 
@@ -77,7 +77,7 @@ Run inside [Kira-Cibak](Kira-Cibak):
 
 - The site is prerendered for static deployment.
 - Blog routes are scaffolded and ready for real article content.
-- Canonical/sitemap quality depends on setting a real production domain in [Kira-Cibak/astro.config.mjs](Kira-Cibak/astro.config.mjs).
+- Production domain is configured in [Kira-Cibak/astro.config.mjs](Kira-Cibak/astro.config.mjs); verify the domain and sitemap in Google Search Console after deployment.
 
 ## Contact
 

@@ -7,6 +7,34 @@ import Testimonials from '../components/pages/Testimonials.astro';
 
 export const prerender = true;
 
+const identitySchema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': 'https://kiracibak.codes/#person',
+			name: 'Kira Cibak',
+			alternateName: 'KC Codes',
+			url: 'https://kiracibak.codes/',
+			image: 'https://kiracibak.codes/pfp-og.jpg',
+			description:
+				'Software developer building web applications and secure, compliance-minded digital products.',
+			sameAs: [
+				'https://www.linkedin.com/in/kiracibakcodes/',
+				'https://github.com/kcibak'
+			]
+		},
+		{
+			'@type': 'WebSite',
+			'@id': 'https://kiracibak.codes/#website',
+			url: 'https://kiracibak.codes/',
+			name: 'KC Codes',
+			alternateName: 'Kira Cibak Portfolio',
+			publisher: { '@id': 'https://kiracibak.codes/#person' }
+		}
+	]
+};
+
 const howIWork = [
 	{
 		title: 'Secure Systems',
@@ -26,7 +54,14 @@ const howIWork = [
 ];
 ---
 
-<MainLayout title="Kira Cibak" htmlClass="home-page-root" bodyClass="home-page" mainClass="home-main">
+<MainLayout
+	title="Kira Cibak"
+	description="Explore the portfolio of Kira Cibak: web development projects, full-stack applications, and secure, compliance-minded software."
+	htmlClass="home-page-root"
+	bodyClass="home-page"
+	mainClass="home-main"
+>
+	<script type="application/ld+json" set:html={JSON.stringify(identitySchema)} />
 	<Section class="section section-hero">
 		<Container>
 			<HomeHero />
@@ -93,6 +128,17 @@ const howIWork = [
 		setActiveShapeSlide(getCurrentShapeSlide());
 	};
 
+	const normalizeShapePosition = () => {
+		if (!mobileShapeQuery.matches || !shapeRow) return;
+		const rawIndex = Math.round(shapeRow.scrollLeft / shapeRow.clientWidth);
+		if (rawIndex === 0) {
+			shapeRow.scrollTo({ left: shapeSlideCount * shapeRow.clientWidth, behavior: 'auto' });
+		} else if (rawIndex === shapeSlideCount + 1) {
+			shapeRow.scrollTo({ left: shapeRow.clientWidth, behavior: 'auto' });
+		}
+		setActiveShapeSlide(getCurrentShapeSlide());
+	};
+
 	const scheduleShapeNormalization = () => {
 		if (shapeScrollSettleTimer) window.clearTimeout(shapeScrollSettleTimer);
 		shapeScrollSettleTimer = window.setTimeout(normalizeShapePosition, 120);
@@ -110,17 +156,6 @@ const howIWork = [
 		shapeRow.append(firstClone);
 		shapeSlideCount = originalShapeSlides.length;
 		shapeLoopReady = true;
-
-		const normalizeShapePosition = () => {
-			if (!mobileShapeQuery.matches || !shapeRow) return;
-			const rawIndex = Math.round(shapeRow.scrollLeft / shapeRow.clientWidth);
-			if (rawIndex === 0) {
-				shapeRow.scrollTo({ left: shapeSlideCount * shapeRow.clientWidth, behavior: 'auto' });
-			} else if (rawIndex === shapeSlideCount + 1) {
-				shapeRow.scrollTo({ left: shapeRow.clientWidth, behavior: 'auto' });
-			}
-			setActiveShapeSlide(getCurrentShapeSlide());
-		};
 
 		if (mobileShapeQuery.matches) {
 			shapeRow.scrollLeft = shapeRow.clientWidth;

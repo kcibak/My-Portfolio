@@ -6,11 +6,8 @@ import BlogArticleContent from '../../components/pages/BlogArticleContent.astro'
 
 export const prerender = true;
 
-export function getStaticPaths() {
-	return [
-		{ params: { slug: 'example-post' } },
-		{ params: { slug: 'performance-tips' } }
-	];
+export function getStaticPaths(): { params: { slug: string } }[] {
+	return [];
 }
 
 const slug = Astro.params.slug || 'post';

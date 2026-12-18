@@ -69,19 +69,25 @@ const timelineItems: TimelineItem[] = [
 
 const proofItems: ProofItem[] = [
 	{
-		tag: 'Expected 10/2026',
+		tag: 'Expected 12/2026',
+		title: 'ISO/IEC 27001 Lead Implementer',
+		org: 'PECB',
+		description: 'Training completed in ISMS implementation, information security risk management, compliance, and certification readiness.'
+	},
+	{
+		tag: 'Achieved 10/2026',
 		title: 'Certified CMMC Assessor (CCA)',
 		org: 'The Cyber AB',
-		description: 'Studying CMMC model requirements, assessment processes, security control scoping, evidence collection, and compliance implementation.'
+		description: 'Training and exam completed for CMMC model requirements, assessment processes, security control scoping, evidence collection, and compliance implementation.'
 	},
 	{
 		tag: 'Achieved 7/2026',
 		title: 'Certified CMMC Professional (CCP)',
 		org: 'The Cyber AB',
-		description: 'Studying CMMC model requirements, assessment processes, security control scoping, evidence collection, and compliance implementation.'
+		description: 'Training and exam completed for CMMC model requirements, assessment processes, security control scoping, evidence collection, and compliance implementation.'
 	},
 	{
-		tag: 'Microsoft Azure',
+		tag: 'Achieved 12/2025',
 		title: 'MS Certified: Azure Fundamentals',
 		org: 'Microsoft',
 		description: 'Cloud services, security & identity. 44 MS Learn badges, 11 trophies.'
@@ -325,11 +331,14 @@ Old proof-tree markup kept for reference:
 		display: grid;
 		grid-template-rows: var(--tl-card-height) var(--tl-rail-gap) var(--tl-card-height);
 		grid-auto-flow: column;
-		grid-auto-columns: minmax(var(--tl-card-width), 1fr);
-		column-gap: 0.85rem;
+		grid-auto-columns: var(--tl-card-width);
+		column-gap: 0.5rem;
+		width: max-content;
 		padding-inline: var(--tl-side-gutter);
-		margin-inline: calc(var(--tl-side-gutter) * -1);
+		margin-inline: 0;
 		position: relative;
+		left: 50%;
+		transform: translateX(-50%);
 	}
 
 	/* Horizontal line through the dot row */
@@ -771,8 +780,11 @@ Old proof-tree markup kept for reference:
 			grid-template-rows: none;
 			grid-auto-columns: unset;
 			gap: var(--tl-stack-gap);
+			width: 100%;
 			padding-inline: 0;
 			margin-inline: 0;
+			left: auto;
+			transform: none;
 		}
 
 		.timeline::after {

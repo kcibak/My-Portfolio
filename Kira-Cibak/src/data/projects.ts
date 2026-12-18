@@ -12,7 +12,19 @@ export type ProjectPreview = {
 };
 
 export const projects: ProjectPreview[] = [
-		{
+	{
+		title: 'EviTracker',
+		description: 'CMMC evidence dashboard and tracker with AI insights.',
+		tags: ['Under Development','Typescript', 'React', 'PostgreSQL', 'Keycloak'],
+		link: 'https://github.com/kcibak/EviTracker'
+	},
+	{
+		title: 'EqDB',
+		description: 'Barn/horse management tool for equestrian sales/show facilities.',
+		tags: ['Under Development'],
+		link: 'https://github.com/kcibak'
+	},
+	{
 		title: 'LiMANS Internship Project',
 		description: 'Full-stack migration project rebuilt from a low-code platform into a custom React app with end-to-end ownership.',
 		tags: ['TypeScript', 'PostgreSQL', 'GraphQL', 'Docker'],
